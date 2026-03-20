@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovable AI | Premium Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a 40%, #020617 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Premium Glassmorphism Effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+            outline: none;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .message-enter {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <header class="glass sticky top-0 z-40 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-violet-600 to-pink-500 flex items-center justify-center shadow-lg shadow-violet-500/30">
+                <i class="fa-solid fa-sparkles text-white text-sm"></i>
+            </div>
+            <h1 class="text-xl font-bold tracking-wide">Lovable <span class="gradient-text">AI</span></h1>
+        </div>
+        <nav class="flex gap-4">
+            <button onclick="document.getElementById('reviews-section').scrollIntoView({behavior: 'smooth'})" class="text-sm font-medium text-slate-300 hover:text-white transition">Reviews</button>
+            <button onclick="toggleSettings()" class="flex items-center gap-2 px-4 py-2 rounded-full glass hover:bg-white/10 transition text-sm font-medium">
+                <i class="fa-solid fa-gear"></i> Settings
+            </button>
+        </nav>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 flex flex-col items-center relative scroll-smooth" id="main-scroll">
+        
+        <div class="text-center mt-10 mb-8 max-w-2xl">
+            <h2 class="text-4xl font-bold mb-4">How can I help you create today?</h2>
+            <p class="text-slate-400">I am ready to write code, design architecture, or answer your questions. Ensure your API settings are configured.</p>
+        </div>
+
+        <div id="chat-container" class="w-full max-w-4xl flex flex-col gap-6 mb-24">
+            <div class="flex gap-4 message-enter">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-violet-600 to-pink-500 flex-shrink-0 flex items-center justify-center mt-1">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="flex-1 glass p-5 rounded-2xl rounded-tl-none">
+                    <p class="mb-4 text-slate-200">Here is an example of a secure API fetch function you requested:</p>
+                    <div class="bg-gray-900 rounded-lg p-4 font-mono text-sm text-green-400 overflow-x-auto border border-gray-700">
+<pre><code>async function fetchAiResponse(prompt) {
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ model: MODEL_ID, messages: [{ role: "user", content: prompt }] })
+  });
+  return response.json();
+}</code></pre>
+                    </div>
+                    <div class="flex gap-3 mt-4 pt-3 border-t border-white/5 text-slate-400">
+                        <button class="hover:text-green-400 transition" title="Good response"><i class="fa-regular fa-thumbs-up"></i></button>
+                        <button class="hover:text-red-400 transition" title="Bad response"><i class="fa-regular fa-thumbs-down"></i></button>
+                        <button class="hover:text-white transition ml-auto" title="Copy code"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reviews-section" class="w-full max-w-6xl mt-32 mb-20">
+            <h3 class="text-2xl font-bold mb-8 text-center gradient-text">Loved by Developers Worldwide</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass p-6 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-slate-300 text-sm mb-4">"The cleanest AI interface I've ever used. The code formatting is premium and the custom API routing works flawlessly."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-500"></div>
+                        <div><h4 class="text-sm font-bold">Sarah Jenkins</h4><p class="text-xs text-slate-400">Senior Engineer</p></div>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-slate-300 text-sm mb-4">"Setting up my own model ID and API keys took seconds. It feels completely personalized and incredibly fast."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-purple-500"></div>
+                        <div><h4 class="text-sm font-bold">David Chen</h4><p class="text-xs text-slate-400">Indie Hacker</p></div>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <p class="text-slate-300 text-sm mb-4">"A beautifully designed wrapper. The dark mode and glass effects make coding late at night a joy."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-500"></div>
+                        <div><h4 class="text-sm font-bold">Elena Rostova</h4><p class="text-xs text-slate-400">UI/UX Designer</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="glass p-4 sm:p-6 w-full absolute bottom-0 z-30">
+        <div class="max-w-4xl mx-auto relative">
+            <textarea id="prompt-input" rows="1" class="w-full glass-input rounded-2xl py-4 pl-6 pr-16 resize-none block" placeholder="Send a message or ask for code..."></textarea>
+            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 w-10 h-10 rounded-xl bg-violet-600 hover:bg-violet-500 transition flex items-center justify-center shadow-lg shadow-violet-600/20">
+                <i class="fa-solid fa-paper-plane text-white"></i>
+            </button>
+        </div>
+        <div class="text-center mt-3 text-xs text-slate-500">
+            Lovable AI can make mistakes. Please verify generated code.
+        </div>
+    </div>
+
+    <div id="settings-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="glass p-8 rounded-3xl w-full max-w-md transform scale-95 transition-transform duration-300" id="settings-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold"><i class="fa-solid fa-sliders text-violet-400 mr-2"></i> Configuration</h2>
+                <button onclick="toggleSettings()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">1. API Endpoint URL</label>
+                    <input type="text" id="api-url" class="w-full glass-input rounded-xl py-3 px-4 text-sm" placeholder="https://api.openai.com/v1/chat/completions">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">2. API Key</label>
+                    <input type="password" id="api-key" class="w-full glass-input rounded-xl py-3 px-4 text-sm" placeholder="sk-...">
+                    <p class="text-xs text-slate-500 mt-1">Your key is stored locally in your browser.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">3. Model ID</label>
+                    <input type="text" id="model-id" class="w-full glass-input rounded-xl py-3 px-4 text-sm" placeholder="e.g., gpt-4, gemini-pro, claude-3">
+                </div>
+            </div>
+
+            <button onclick="saveSettings()" class="w-full mt-8 bg-gradient-to-r from-violet-600 to-pink-500 hover:from-violet-500 hover:to-pink-400 text-white font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-violet-500/25">
+                Save & Apply Settings
+            </button>
+            <div id="save-success" class="hidden text-green-400 text-sm text-center mt-3"><i class="fa-solid fa-check"></i> Settings saved successfully!</div>
+        </div>
+    </div>
+
+    <script>
+        // Load settings from Local Storage on load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('api-url').value = localStorage.getItem('lovable_apiUrl') || '';
+            document.getElementById('api-key').value = localStorage.getItem('lovable_apiKey') || '';
+            document.getElementById('model-id').value = localStorage.getItem('lovable_modelId') || '';
+        });
+
+        // Toggle Settings Modal
+        function toggleSettings() {
+            const modal = document.getElementById('settings-modal');
+            const content = document.getElementById('settings-content');
+            
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    content.classList.remove('scale-95');
+                }, 10);
+            } else {
+                modal.classList.add('opacity-0');
+                content.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    document.getElementById('save-success').classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Save Settings to Local Storage
+        function saveSettings() {
+            const url = document.getElementById('api-url').value;
+            const key = document.getElementById('api-key').value;
+            const model = document.getElementById('model-id').value;
+
+            localStorage.setItem('lovable_apiUrl', url);
+            localStorage.setItem('lovable_apiKey', key);
+            localStorage.setItem('lovable_modelId', model);
+
+            const successMsg = document.getElementById('save-success');
+            successMsg.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toggleSettings();
+            }, 1000);
+        }
+
+        // Auto-resize textarea
+        const tx = document.getElementById('prompt-input');
+        tx.setAttribute('style', 'height:' + (tx.scrollHeight) + 'px;overflow-y:hidden;');
+        tx.addEventListener("input", OnInput, false);
+
+        function OnInput() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            if(this.value === '') { this.style.height = 'auto'; }
+        }
+    </script>
+</body>
+</html>
